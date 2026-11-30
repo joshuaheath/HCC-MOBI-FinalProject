@@ -17,7 +17,6 @@
 - [Who Is This For?](#who-is-this-for)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
-- [Project Structure](#project-structure)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
@@ -33,16 +32,16 @@ Trading card game (TCG) players often struggle to find local shops that stock th
 <!-- Add a short paragraph on the problem this project solves and why it exists. -->
 
 ### Screenshots / Demo
-
+TODO
 <!-- Add screenshots, a GIF, or a link to a live demo. -->
 
 ### Built With
 
 <!-- List your languages, frameworks, and tools. -->
 
-- Tech 1
-- Tech 2
-- Tech 3
+- Kotlin (Language)
+- Mapbox (Location)
+- Docker Desktop (Database)
 
 ---
 
@@ -50,9 +49,9 @@ Trading card game (TCG) players often struggle to find local shops that stock th
 
 <!-- Summarize the key things the project can do. -->
 
-- Feature 1
-- Feature 2
-- Feature 3
+- Locate Card Shops in the HFX area
+- View In-depth details of each shop (Open/Close Time, Products, Rating)
+- Post Location of Card shops with approval from dev team
 
 ---
 
@@ -67,10 +66,10 @@ This project is for anyone with an interest in card games, at any level:
 ---
 
 ## Getting Started
-
+TODO
 <!-- Explain how someone can set the project up locally. -->
 
-### Prerequisites
+### Prerequisites - TODO
 
 <!-- List software or accounts needed before installing. -->
 
@@ -82,13 +81,13 @@ example-prerequisite
 
 1. Clone the repository
    ```sh
-   git clone [https://github.com/your-username/your-repo.git](https://github.com/joshuaheath/HCC-MOBI-FinalProject)
+   git clone https://github.com/joshuaheath/HCC-MOBI-FinalProject.git
    ```
 2. Navigate into the project folder
    ```sh
-   cd your-repo
+   cd HCC-MOBI-FinalProject
    ```
-3. Install dependencies
+3. Install dependencies - TODO
    ```sh
    # add install command here
    ```
@@ -117,30 +116,16 @@ example-prerequisite
 
 ---
 
-## Project Structure
-
-<!-- Optional: give an overview of the folder layout. -->
-
-```
-your-repo/
-├── src/
-├── docs/
-└── README.md
-```
-
----
-
 ## Roadmap
 
 <!-- Track planned features and progress. -->
 
-- [ ] Initial idea and planning
-- [ ] Feature 1
-- [ ] Feature 2
-- [ ] Feature 3
+- [x] Initial idea and planning
+- [ ] Locate Card Shops in the HFX area
+- [ ] In-depth details of each shop
+- [ ] Post Card shops locations
 
-See the [open issues](../../issues) for a full list of proposed features and known issues.
-
+<!-- See the [open issues](../../issues) for a full list of proposed features and known issues. -->
 ---
 
 ## Contributing
@@ -153,14 +138,14 @@ Contributions are welcome and appreciated. <!-- Adjust this section to match how
 4. Push to the branch (`git push origin feature/YourFeature`)
 5. Open a Pull Request
 
-### Adding or Correcting a Shop Listing
+### Adding or Correcting a Shop Listing - TODO
 
 <!-- Explain what info is needed (name, address, products carried, website, etc.). -->
 
 ---
 
 ## License
-
+TODO
 <!-- Choose a license and link to it. -->
 
 Distributed under the XXX License. See [`LICENSE`](LICENSE) for more information.
@@ -173,19 +158,19 @@ Distributed under the XXX License. See [`LICENSE`](LICENSE) for more information
 
 Developer Name: **Joshua Heath** (Project Manager)
 - Email: GameFHeath@Gmail.com
-- Github: [https://github.com/joshuaheath](JoshuaH-Profile)
+- Github: [JoshuaH-Profile](https://github.com/joshuaheath)
 
 Developer Name: **Kamali Thomas** (Graphic Designer)
 - Email: W0524166@campus.nscc.ca
-- Github: [https://github.com/T-T-Thomas](T-T-Thomas-Profile)
+- Github: [T-T-Thomas-Profile](https://github.com/T-T-Thomas)
 
 Developer Name: **Jason McKenna** (TBD)
 - Email: W0496122@campus.nscc.ca
-- Github: [https://github.com/XCdAVtA](XCdAVtA-Profile)
+- Github: [JasonM-Profile](https://github.com/XCdAVtA)
 
 Developer Name: **Zachary** (TBD)
 - Email: W0293731@nscc.ca
-- Github: https://github.com/Squigglesmighty
+- Github: [Zachary-Profile](https://github.com/Squigglesmighty)
 
 Developer Name: **Kiera** (TBD)
 - Email: k.junefiander@gmail.com
@@ -194,8 +179,7 @@ Developer Name: **Kiera** (TBD)
 ---
 
 ## Acknowledgments
-
+TODO
 <!-- Credit people, resources, or tools that helped. -->
 
-- Acknowledgment 1
-- Acknowledgment 2
+- [Mapbox (Location Service)](https://www.mapbox.com/)
