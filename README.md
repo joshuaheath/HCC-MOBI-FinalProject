@@ -168,7 +168,7 @@ Developer Name: **Jason McKenna** (TBD)
 - Email: W0496122@campus.nscc.ca
 - Github: [JasonM-Profile](https://github.com/XCdAVtA)
 
-Developer Name: **Zachary** (TBD)
+Developer Name: **Zachary** (UI & Color Designer)
 - Email: W0293731@nscc.ca
 - Github: [Zachary-Profile](https://github.com/Squigglesmighty)
 
