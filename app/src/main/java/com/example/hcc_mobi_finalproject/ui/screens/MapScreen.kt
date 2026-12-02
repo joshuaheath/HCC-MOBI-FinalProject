@@ -17,9 +17,6 @@ import com.mapbox.maps.extension.compose.annotation.Marker
 GOAL:
 Add code to display a Mapbox map and center/zoom the map on the device's location (somewhere in HRM).
  */
-
-
-
 @Composable
 fun MapScreen(viewModel: MainViewModel) {
 
