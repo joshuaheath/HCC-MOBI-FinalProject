@@ -1,0 +1,49 @@
+FROM CLASS REQUIREMENTS
+1. The map will display markers on the map to show all points of interest (15-20).
+2. When a user clicks a marker on the map, the user can see info about that place.
+3. Users can add a place to their favorites collection. This collection is saved on the device.
+4. The "Favorites" screen will display all previously saved points of interest.
+5. Users can delete items from their favorites.
+
+EXTRA DELIVERABLE
+6. Able to filter on the map screen the sports cards vs the TCG shops
+
+TASKS
+0.1 Apply color themes to current project.
+NOTE: Check out the "theme" folder and have the colors set up there so you can easily apply it (Own Branch)
+
+|| 7.1 SETUP ||
+7.1 Database config (Gradle) and folder setup
+7.2 Files set up for pushing and pulling
+
+|| 1. MAP WITH MARKERS ||
+1.1 Pull shops from the database and display them
+1.2 Prepare the 15-20 points of interest (name, address, coordinates, category, description)
+1.3 Display a marker on the map for each point of interest
+1.4 Design the marker icon(s)
+
+|| 2.MARKER INFO ||
+2.1 Handle marker "On Click Events" (which place was tapped)
+2.2 Build the place details UI (bottom sheet), Details are from database
+2.3 Design and implement the shops details sheet
+
+|| 3. SAVE TO FAVORITES ||
+3.1 sheet (Pop-up) contains a button or icon to add to favorites
+3.2 Saves(pushes) to the DB DAO the shops Id
+3.3 updates the favorites when the button is tapped
+
+|| 4. FAVORITES SCREEN ||
+4.1 Favorites screen UI and navigation to it
+4.2 Load saved favorites and display them in a list
+4.3 Design the Favorites screen layout (including the empty state)
+
+|| 5. Delete favorites ||
+5.1 Add a delete button to each favorite item
+5.2 Removes the shop from Favorites Screen
+5.3 Refresh the list and show the empty state after deleting (could be done with a "refreshFavorites" Method)
+
+|| 6. Filter (extra) ||
+6.1 Add a category field (sports cards vs. TCG) to the shop data
+6.2 Filter controls on the map screen (chips or toggle buttons)
+6.3 Filter logic: show or hide markers by category
+6.4 Design the filter control and category icons
