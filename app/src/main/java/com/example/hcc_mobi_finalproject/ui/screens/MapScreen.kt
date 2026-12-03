@@ -1,4 +1,5 @@
 package com.example.hcc_mobi_finalproject.ui.screens
+import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -7,7 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.room3.Room
 import com.example.hcc_mobi_finalproject.MainViewModel
+import com.example.hcc_mobi_finalproject.data.AppDatabase
 import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.geojson.Point
@@ -17,6 +20,7 @@ import com.mapbox.maps.extension.compose.annotation.Marker
 GOAL:
 Add code to display a Mapbox map and center/zoom the map on the device's location (somewhere in HRM).
  */
+
 @Composable
 fun MapScreen(viewModel: MainViewModel) {
 
@@ -39,7 +43,12 @@ fun MapScreen(viewModel: MainViewModel) {
     }
 
     Column() {
-        Text("Map Screen")
+
     }
 
+    /* TASK FOR KAMALI - Display a marker on the map for each point of interest (1.3)
+    - Inside the MapboxMap { } block, loop over the shop list (forEach).
+    - For each shop, add a Marker(point = ...).
+    - Use Point.fromLngLat(longitude, latitude). LONGITUDE COMES FIRST. Swapping them puts your markers in the ocean.
+     */
 }

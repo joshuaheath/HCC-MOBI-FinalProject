@@ -6,7 +6,7 @@ import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.RoomDatabase
-import com.example.hcc_mobi_finalproject.data.entities.Shop
+import com.example.hcc_mobi_finalproject.data.entity.Shop
 
 
 @Dao
@@ -33,9 +33,4 @@ interface ShopDao {
 
     @Delete
     suspend fun delete(user: Shop)
-
-    @Database(entities = [Shop::class], version = 1)
-    abstract class AppDatabase : RoomDatabase() {
-        abstract fun shopDao(): ShopDao
-    }
 }

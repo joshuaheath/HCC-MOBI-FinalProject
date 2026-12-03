@@ -6,7 +6,7 @@ import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.RoomDatabase
-import com.example.hcc_mobi_finalproject.data.entities.Favorite
+import com.example.hcc_mobi_finalproject.data.entity.Favorite
 
 @Dao
 interface FavoriteDao {
@@ -25,8 +25,5 @@ interface FavoriteDao {
     @Delete
     suspend fun delete(user: Favorite)
 
-    @Database(entities = [Favorite::class], version = 1)
-    abstract class AppDatabase : RoomDatabase() {
-        abstract fun favoriteDao(): FavoriteDao
-    }
+
 }

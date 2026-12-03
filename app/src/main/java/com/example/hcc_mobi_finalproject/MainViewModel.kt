@@ -44,4 +44,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 currentLocation = location
             }
     }
+
+    /* KAMALI TASK - Pull shops from the database and display them (1.1)
+    -  Add a state list of shops (same style as currentLocation).
+    -  Add a function that loads them: call shopDao().getAll() inside viewModelScope.launch (it's a suspend function).
+    - Call it when the ViewModel starts.
+     */
+
 }
