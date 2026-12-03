@@ -4,8 +4,8 @@ package com.example.hcc_mobi_finalproject.componets
 
     Mostly stolen from my weather app with some changes.
 
-    Displays the app's top bar and bottom navigation bar, with 1 navigation item
-    that goes to the home screen.
+    Displays the app's top bar and bottom navigation bar, with 2 navigation items.
+    Map is the home screen, and Favourites shows the saved shops.
 
     Location is requested via "LocationPermission.kt"
 
@@ -13,12 +13,9 @@ package com.example.hcc_mobi_finalproject.componets
 
 import android.annotation.SuppressLint
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,15 +28,15 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -47,17 +44,21 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.hcc_mobi_finalproject.MainViewModel
 import com.example.hcc_mobi_finalproject.R
+import com.example.hcc_mobi_finalproject.ui.screens.FavouriteStore
+import com.example.hcc_mobi_finalproject.ui.screens.FavouritesScreen
 import com.example.hcc_mobi_finalproject.ui.screens.MapScreen
+import com.example.hcc_mobi_finalproject.ui.screens.sampleFavourites
 import com.example.hcc_mobi_finalproject.ui.theme.HCCMOBIFinalProjectTheme
 
 /*
 
     All the screens the bottom bar can go to.
-    Only the map for now, add more here later.
+    Add a line here to add another tab.
 
  */
 enum class Screen(val label: String, @DrawableRes val icon: Int) {
     Map("Map", R.drawable.ic_map),
+    Favourites("Favourites", R.drawable.ic_favourite),
 }
 
 /*
@@ -72,6 +73,12 @@ fun AppNavigation() {
     var currentScreen by rememberSaveable { mutableStateOf(Screen.Map) }
 
     val viewModel: MainViewModel = viewModel()
+
+    // saved shops, fake ones for now
+    // TODO: load these from the database once its set up
+    val favourites = remember {
+        mutableStateListOf<FavouriteStore>().apply { addAll(sampleFavourites) }
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -91,6 +98,10 @@ fun AppNavigation() {
         ) {
             when (currentScreen) {
                 Screen.Map -> MapScreen(viewModel)
+                Screen.Favourites -> FavouritesScreen(
+                    favourites = favourites,
+                    onDelete = { shop -> favourites.remove(shop) }
+                )
             }
         }
     }
@@ -114,8 +125,8 @@ fun AppTopBar() {
             )
         },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            titleContentColor = MaterialTheme.colorScheme.onPrimary
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
         )
     )
 }
@@ -147,32 +158,6 @@ fun AppBottomBar(
                 label = { Text(text = screen.label) }
             )
         }
-    }
-}
-
-/*
-
-    Placeholder until the Mapbox map is ready.
-    Big faded map icon with some text under it.
-
- */
-@Composable
-private fun MapScreenPlaceholder() {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_map),
-            contentDescription = null,
-            modifier = Modifier.size(64.dp),
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
-        )
-        Text(
-            text = "Map coming soon",
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-        )
     }
 }
 
