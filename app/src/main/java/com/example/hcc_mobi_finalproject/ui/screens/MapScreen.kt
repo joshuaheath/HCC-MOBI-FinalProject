@@ -47,6 +47,7 @@ fun MapScreen(viewModel: MainViewModel) {
     }
 
     /* TASK FOR KAMALI - Display a marker on the map for each point of interest (1.3)
+    - call the function to get the shops list from method you chose inside MainViewModel
     - Inside the MapboxMap { } block, loop over the shop list (forEach).
     - For each shop, add a Marker(point = ...).
     - Use Point.fromLngLat(longitude, latitude). LONGITUDE COMES FIRST. Swapping them puts your markers in the ocean.
