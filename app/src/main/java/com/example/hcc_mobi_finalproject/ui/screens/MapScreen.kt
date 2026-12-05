@@ -15,6 +15,11 @@ import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.annotation.Marker
+import androidx.compose.foundation.isSystemInDarkTheme
+import com.mapbox.maps.extension.compose.style.standard.LightPresetValue
+import com.mapbox.maps.extension.compose.style.standard.MapboxStandardStyle
+import com.mapbox.maps.extension.compose.style.standard.rememberStandardStyleState
+
 
 /*
 GOAL:
@@ -25,17 +30,30 @@ Add code to display a Mapbox map and center/zoom the map on the device's locatio
 fun MapScreen(viewModel: MainViewModel) {
 
     val location = viewModel.currentLocation
+    val darkMode = isSystemInDarkTheme()
     location?.let {
         MapboxMap(
-            Modifier.fillMaxSize(),
-            mapViewportState = rememberMapViewportState {
+            Modifier.fillMaxSize(), mapViewportState = rememberMapViewportState {
                 setCameraOptions {
                     zoom(12.5)
                     center(Point.fromLngLat(location.longitude, location.latitude))
                     pitch(0.0)
                     bearing(0.0)
                 }
-            }) {
+            },
+            // hides the distance ruler in the top corner
+            scaleBar = { },
+            // night lighting in dark mode, normal daytime map in light mode
+            style = {
+                MapboxStandardStyle(
+                    standardStyleState = rememberStandardStyleState {
+                        configurationsState.apply {
+                            lightPreset = if (darkMode) LightPresetValue.NIGHT else LightPresetValue.DAY
+                        }
+                    }
+                )
+            }
+        ) {
             Marker(
                 point = Point.fromLngLat(location.longitude, location.latitude)
             )
