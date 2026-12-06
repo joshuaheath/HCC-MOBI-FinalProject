@@ -19,6 +19,13 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import com.mapbox.maps.extension.compose.style.standard.LightPresetValue
 import com.mapbox.maps.extension.compose.style.standard.MapboxStandardStyle
 import com.mapbox.maps.extension.compose.style.standard.rememberStandardStyleState
+import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.hcc_mobi_finalproject.data.entity.Shop
+import com.example.hcc_mobi_finalproject.data.mockShops
 
 
 /*
@@ -31,6 +38,8 @@ fun MapScreen(viewModel: MainViewModel) {
 
     val location = viewModel.currentLocation
     val darkMode = isSystemInDarkTheme()
+    // which shop is tapped. null for nothing selected
+    var selectedShop by remember { mutableStateOf<Shop?>(null) }
     location?.let {
         MapboxMap(
             Modifier.fillMaxSize(), mapViewportState = rememberMapViewportState {
@@ -57,6 +66,16 @@ fun MapScreen(viewModel: MainViewModel) {
             Marker(
                 point = Point.fromLngLat(location.longitude, location.latitude)
             )
+            mockShops.forEach { shop ->
+                Marker(
+                    point = Point.fromLngLat(shop.longitude, shop.latitude),
+                    text = shop.name,
+                    onClick = {
+                        Log.d("MarkerInfo", "Tapped: ${shop.name} (id ${shop.id})")
+                        selectedShop = shop
+                    }
+                )
+            }
         }
     }
 
