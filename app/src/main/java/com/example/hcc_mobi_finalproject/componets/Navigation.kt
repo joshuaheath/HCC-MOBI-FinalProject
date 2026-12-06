@@ -90,15 +90,25 @@ fun AppNavigation() {
             )
         }
     ) { innerPadding ->
-        // innerPadding stops the screen from going under the bars
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            when (currentScreen) {
-                Screen.Map -> MapScreen(viewModel)
-                Screen.Favourites -> FavouritesScreen(
+        when (currentScreen) {
+            // map floats as a rounded card between the bars
+            Screen.Map -> Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .clip(RoundedCornerShape(24.dp))
+            ) {
+                MapScreen(viewModel)
+            }
+
+            // innerPadding stops the list from going under the bars
+            Screen.Favourites -> Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                FavouritesScreen(
                     favourites = favourites,
                     onDelete = { shop -> favourites.remove(shop) }
                 )
@@ -117,6 +127,7 @@ fun AppNavigation() {
 @Composable
 fun AppTopBar() {
     CenterAlignedTopAppBar(
+        modifier = Modifier.clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)),
         title = {
             Text(
                 text = stringResource(R.string.app_name),
@@ -124,9 +135,9 @@ fun AppTopBar() {
                 fontWeight = FontWeight.SemiBold
             )
         },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            titleContentColor = MaterialTheme.colorScheme.onSurface
         )
     )
 }

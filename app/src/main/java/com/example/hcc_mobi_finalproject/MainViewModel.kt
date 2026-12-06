@@ -41,6 +41,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     init {
         loadShopLocations()
     }
+// Note: These would ideally instead be one mutableMap or some similar data structure for maintainability,
+//       but working with those in Jetpack is confusing so we're using two bools for now
+    var showTcg by mutableStateOf<Boolean>(true)
+    var showSports by mutableStateOf<Boolean>(true)
+
     fun fetchLocation() {
         val context = getApplication<Application>()
 
