@@ -16,6 +16,8 @@ import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportS
 import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.annotation.Marker
 import androidx.compose.foundation.isSystemInDarkTheme
+import com.example.hcc_mobi_finalproject.data.dao.FavoriteDao
+import com.example.hcc_mobi_finalproject.data.entity.Shop
 import com.mapbox.maps.extension.compose.style.standard.LightPresetValue
 import com.mapbox.maps.extension.compose.style.standard.MapboxStandardStyle
 import com.mapbox.maps.extension.compose.style.standard.rememberStandardStyleState
@@ -31,6 +33,8 @@ fun MapScreen(viewModel: MainViewModel) {
 
     val location = viewModel.currentLocation
     val darkMode = isSystemInDarkTheme()
+    val sampleShopList = arrayListOf<Shop>()//TODO: Replace with database later
+
     location?.let {
         MapboxMap(
             Modifier.fillMaxSize(), mapViewportState = rememberMapViewportState {
@@ -57,6 +61,16 @@ fun MapScreen(viewModel: MainViewModel) {
             Marker(
                 point = Point.fromLngLat(location.longitude, location.latitude)
             )
+                for (shop in sampleShopList){
+                    if (shop.category == "TCG" && viewModel.showTcg
+                        || shop.category == "Sports Cards" && viewModel.showSports
+                    )
+                    Marker(
+                        point = Point.fromLngLat(shop.longitude, shop.latitude),
+                        text = shop.name,
+                        onClick = null //TODO: onClick behaviour for shop markers
+                    )
+                }
         }
     }
 
