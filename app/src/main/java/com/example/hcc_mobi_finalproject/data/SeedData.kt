@@ -3,12 +3,7 @@ package com.example.hcc_mobi_finalproject.data
 import com.example.hcc_mobi_finalproject.data.entity.Shop
 
 
-/* TASK FOR KAMALI - Prepare the 15-20 points of interest (id, name, address, category, description, latitude, longitude)
-
-    NOTE/HINT: Check out ui/screens/FavoritesScreen.kt. Zack Got the names of the locations we have on discord
-    you can use that as a refrence but you need to double check that the data is accurate
-    and that you add the latitude and longitude
-*/
+//Kamali was here
 val seedShops = listOf(
     Shop(
         id = 1, // For each item just add one

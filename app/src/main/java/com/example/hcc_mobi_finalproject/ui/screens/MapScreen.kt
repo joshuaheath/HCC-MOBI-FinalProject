@@ -1,5 +1,6 @@
 package com.example.hcc_mobi_finalproject.ui.screens
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -25,6 +26,10 @@ Add code to display a Mapbox map and center/zoom the map on the device's locatio
 fun MapScreen(viewModel: MainViewModel) {
 
     val location = viewModel.currentLocation
+    val shops = viewModel.shops //kamali added this
+
+    Log.d("MapScreen", "Rendering ${shops.size} shops")
+
     location?.let {
         MapboxMap(
             Modifier.fillMaxSize(),
@@ -39,17 +44,16 @@ fun MapScreen(viewModel: MainViewModel) {
             Marker(
                 point = Point.fromLngLat(location.longitude, location.latitude)
             )
+
+            shops.forEach { shop -> //Kamali added this
+                Marker(
+                    point = Point.fromLngLat(shop.longitude, shop.latitude)
+                )
+            }
         }
     }
 
     Column() {
 
     }
-
-    /* TASK FOR KAMALI - Display a marker on the map for each point of interest (1.3)
-    - call the function to get the shops list from method you chose inside MainViewModel
-    - Inside the MapboxMap { } block, loop over the shop list (forEach).
-    - For each shop, add a Marker(point = ...).
-    - Use Point.fromLngLat(longitude, latitude). LONGITUDE COMES FIRST. Swapping them puts your markers in the ocean.
-     */
 }
