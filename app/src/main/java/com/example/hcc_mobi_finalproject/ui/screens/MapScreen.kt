@@ -44,16 +44,16 @@ fun MapScreen(viewModel: MainViewModel) {
         "9999 Road Rd",
         "TCG",
         "This is a TCG shop",
-        25.0,
-        30.0))
+        44.647401,
+        -63.590651))
     sampleShopList.add(Shop(
         1,
         "Whoever Sports Card Shop",
         "1111 Street St",
         "Sports Cards",
         "This is a Sports Card shop",
-        25.01,
-        30.01))
+        44.670036,
+        -63.577577))
 
     location?.let {
         MapboxMap(
