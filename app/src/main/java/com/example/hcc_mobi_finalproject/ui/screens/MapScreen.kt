@@ -28,6 +28,12 @@ import com.example.hcc_mobi_finalproject.data.entity.Shop
 import com.mapbox.maps.extension.compose.style.standard.LightPresetValue
 import com.mapbox.maps.extension.compose.style.standard.MapboxStandardStyle
 import com.mapbox.maps.extension.compose.style.standard.rememberStandardStyleState
+// ADDED (Jason) - state for the tapped shop + the details sheet
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.hcc_mobi_finalproject.componets.ShopDetailsSheet
 
 
 /*
@@ -96,11 +102,12 @@ fun MapScreen(viewModel: MainViewModel) {
                 if (shop.category == "TCG" && viewModel.showTcg
                     || shop.category == "Sports" && viewModel.showSports
                 )
-                Marker(
-                    point = Point.fromLngLat(shop.longitude, shop.latitude),
-                    text = shop.name,
-                    onClick = null //TODO: onClick behaviour for shop markers
-                )
+                    Marker(
+                        point = Point.fromLngLat(shop.longitude, shop.latitude),
+                        text = shop.name,
+                        // (jason) tapping shop marker opens details
+                        onClick = { selectedShop = shop }
+                    )
             }
         }
     }
@@ -141,4 +148,20 @@ fun MapScreen(viewModel: MainViewModel) {
             }
         }
     }
+
+    // (jason) bottom sheet
+    selectedShop?.let { shop ->
+        ShopDetailsSheet(
+            shop = shop,
+            onDismiss = { selectedShop = null }
+        )
+    }
+
+
+    /* TASK FOR KAMALI - Display a marker on the map for each point of interest (1.3)
+    - call the function to get the shops list from method you chose inside MainViewModel
+    - Inside the MapboxMap { } block, loop over the shop list (forEach).
+    - For each shop, add a Marker(point = ...).
+    - Use Point.fromLngLat(longitude, latitude). LONGITUDE COMES FIRST. Swapping them puts your markers in the ocean.
+     */
 }
