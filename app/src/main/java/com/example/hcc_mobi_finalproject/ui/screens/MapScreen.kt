@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.example.hcc_mobi_finalproject.data.entity.Shop
 import com.example.hcc_mobi_finalproject.data.mockShops
+import com.example.hcc_mobi_finalproject.componets.ShopDetailsSheet
 
 
 /*
@@ -76,6 +77,13 @@ fun MapScreen(viewModel: MainViewModel) {
                     }
                 )
             }
+        }
+
+        selectedShop?.let { shop ->
+            ShopDetailsSheet(
+                shop = shop,
+                onDismiss = { selectedShop = null }
+            )
         }
     }
 
