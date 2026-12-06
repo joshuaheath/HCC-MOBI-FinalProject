@@ -68,23 +68,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val context = getApplication<Application>()
             val db = AppDatabase.getInstance(context)
 
-//            if (db.shopDao().getAll().isEmpty()) { //just for testing
-//                db.shopDao().insertAll(*seedShops.toTypedArray())
-//            }
+            if (db.shopDao().getAll().isEmpty()) { //just for testing
+                db.shopDao().insertAll(*seedShops.toTypedArray())
+            }
 
             shops = db.shopDao().getAll()
 
 
-//            if (shops.isEmpty()) { //logging for testing
-//                Log.w("MainViewModel", "No shops found in database")
-//            } else {
-//                shops.forEach { shop ->
-//                    Log.d(
-//                        "MainViewModel",
-//                        "Shop: ${shop.id} - ${shop.name} (${shop.category})"
-//                    )
-//                }
-//            }
+            if (shops.isEmpty()) { //logging for testing
+                Log.w("MainViewModel", "No shops found in database")
+            } else {
+                shops.forEach { shop ->
+                    Log.d(
+                        "MainViewModel",
+                        "Shop: ${shop.id} - ${shop.name} (${shop.category})"
+                    )
+                }
+            }
         }
     }
 
