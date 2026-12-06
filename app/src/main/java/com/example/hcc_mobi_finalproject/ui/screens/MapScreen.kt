@@ -38,6 +38,22 @@ fun MapScreen(viewModel: MainViewModel) {
     val location = viewModel.currentLocation
     val darkMode = isSystemInDarkTheme()
     val sampleShopList = arrayListOf<Shop>()//TODO: Replace with database later
+    sampleShopList.add(Shop(
+        1,
+        "Whatever TCG Shop",
+        "9999 Road Rd",
+        "TCG",
+        "This is a TCG shop",
+        25.0,
+        30.0))
+    sampleShopList.add(Shop(
+        1,
+        "Whoever Sports Card Shop",
+        "1111 Street St",
+        "Sports Cards",
+        "This is a Sports Card shop",
+        25.01,
+        30.01))
 
     location?.let {
         MapboxMap(
