@@ -63,21 +63,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
     }
 
-//    fun loadShopLocations() {
-//        viewModelScope.launch {
-//
-//            val context = getApplication<Application>()
-//
-//            val db = AppDatabase.getInstance(context)
-//
-//            if (db.shopDao().getAll().isEmpty()) {
-//                db.shopDao().insertAll(*seedShops.toTypedArray())
-//            }
-//
-//            shops = db.shopDao().getAll()
-//        }
-//    }
-
     fun loadShopLocations() { //Kamali added this
         viewModelScope.launch {
             val context = getApplication<Application>()
@@ -88,6 +73,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 //            }
 
             shops = db.shopDao().getAll()
+
 
 //            if (shops.isEmpty()) { //logging for testing
 //                Log.w("MainViewModel", "No shops found in database")

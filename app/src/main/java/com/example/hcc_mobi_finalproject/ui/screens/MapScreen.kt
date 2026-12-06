@@ -92,12 +92,9 @@ fun MapScreen(viewModel: MainViewModel) {
                 point = Point.fromLngLat(location.longitude, location.latitude)
             )
 
-            shopList.forEach { shop -> //Kamali added this
-                Marker(
-                    point = Point.fromLngLat(shop.longitude, shop.latitude))
-            for (shop in shopList){
+            shopList.forEach { shop ->
                 if (shop.category == "TCG" && viewModel.showTcg
-                    || shop.category == "Sports Cards" && viewModel.showSports
+                    || shop.category == "Sports" && viewModel.showSports
                 )
                 Marker(
                     point = Point.fromLngLat(shop.longitude, shop.latitude),
@@ -144,5 +141,4 @@ fun MapScreen(viewModel: MainViewModel) {
             }
         }
     }
-}
 }
