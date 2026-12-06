@@ -26,6 +26,12 @@ import com.example.hcc_mobi_finalproject.data.entity.Shop
 import com.mapbox.maps.extension.compose.style.standard.LightPresetValue
 import com.mapbox.maps.extension.compose.style.standard.MapboxStandardStyle
 import com.mapbox.maps.extension.compose.style.standard.rememberStandardStyleState
+// ADDED (Jason) - state for the tapped shop + the details sheet
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.hcc_mobi_finalproject.componets.ShopDetailsSheet
 
 
 /*
@@ -37,6 +43,10 @@ Add code to display a Mapbox map and center/zoom the map on the device's locatio
 fun MapScreen(viewModel: MainViewModel) {
     val location = viewModel.currentLocation
     val darkMode = isSystemInDarkTheme()
+
+    // (jason) which shop is tapped
+    var selectedShop by remember { mutableStateOf<Shop?>(null) }
+
     val sampleShopList = arrayListOf<Shop>()//TODO: Replace with database later
     sampleShopList.add(Shop(
         1,
@@ -85,11 +95,12 @@ fun MapScreen(viewModel: MainViewModel) {
                 if (shop.category == "TCG" && viewModel.showTcg
                     || shop.category == "Sports Cards" && viewModel.showSports
                 )
-                Marker(
-                    point = Point.fromLngLat(shop.longitude, shop.latitude),
-                    text = shop.name,
-                    onClick = null //TODO: onClick behaviour for shop markers
-                )
+                    Marker(
+                        point = Point.fromLngLat(shop.longitude, shop.latitude),
+                        text = shop.name,
+                        // (jason) tapping shop marker opens details
+                        onClick = { selectedShop = shop }
+                    )
             }
         }
     }
@@ -129,6 +140,14 @@ fun MapScreen(viewModel: MainViewModel) {
                 )
             }
         }
+    }
+
+    // (jason) bottom sheet
+    selectedShop?.let { shop ->
+        ShopDetailsSheet(
+            shop = shop,
+            onDismiss = { selectedShop = null }
+        )
     }
 
 
