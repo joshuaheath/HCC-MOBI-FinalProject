@@ -19,6 +19,12 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+import com.example.hcc_mobi_finalproject.data.AppDatabase
+import com.example.hcc_mobi_finalproject.data.entity.Shop
+import com.example.hcc_mobi_finalproject.data.seedShops
+import android.util.Log
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -28,6 +34,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var currentLocation by mutableStateOf<Location?>(null)
         private set
 
+    // Shop list state
+    var shops by mutableStateOf<List<Shop>>(emptyList())
+        private set
+
+    init {
+        loadShopLocations()
+    }
 // Note: These would ideally instead be one mutableMap or some similar data structure for maintainability,
 //       but working with those in Jetpack is confusing so we're using two bools for now
     var showTcg by mutableStateOf<Boolean>(true)
@@ -50,7 +63,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
     }
 
+    fun loadShopLocations() { //Kamali added this
+        viewModelScope.launch {
+            val context = getApplication<Application>()
+            val db = AppDatabase.getInstance(context)
+
+            if (db.shopDao().getAll().isEmpty()) { //just for testing
+                db.shopDao().insertAll(*seedShops.toTypedArray())
+            }
+
+            shops = db.shopDao().getAll()
+
+
+            if (shops.isEmpty()) { //logging for testing
+                Log.w("MainViewModel", "No shops found in database")
+            } else {
+                shops.forEach { shop ->
+                    Log.d(
+                        "MainViewModel",
+                        "Shop: ${shop.id} - ${shop.name} (${shop.category})"
+                    )
+                }
+            }
+        }
+    }
+
     /* TODO (Kamali): Load shops into the ViewModel
+
+    fun getShopLocations () {
 
        1. Get the database: AppDatabase.getInstance(<context>).
           MainViewModel has no context yet. Change it to AndroidViewModel(application)
