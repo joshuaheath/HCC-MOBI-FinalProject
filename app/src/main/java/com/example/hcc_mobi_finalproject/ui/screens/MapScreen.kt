@@ -42,23 +42,28 @@ fun MapScreen(viewModel: MainViewModel) {
 
     Log.d("MapScreen", "Rendering ${shops.size} shops")
     val darkMode = isSystemInDarkTheme()
-    val sampleShopList = arrayListOf<Shop>()//TODO: Replace with database later
-    sampleShopList.add(Shop(
-        1,
-        "Whatever TCG Shop",
-        "9999 Road Rd",
-        "TCG",
-        "This is a TCG shop",
-        44.647401,
-        -63.590651))
-    sampleShopList.add(Shop(
-        1,
-        "Whoever Sports Card Shop",
-        "1111 Street St",
-        "Sports Cards",
-        "This is a Sports Card shop",
-        44.670036,
-        -63.577577))
+
+    // loads shops into the viewmodel property
+    viewModel.loadShopLocations() // Using your function you made to load the shops
+
+    //assigns the property from the view model
+    val shopList = viewModel.shops // Ideal
+//    sampleShopList.add(Shop(
+//        1,
+//        "Whatever TCG Shop",
+//        "9999 Road Rd",
+//        "TCG",
+//        "This is a TCG shop",
+//        44.647401,
+//        -63.590651))
+//    sampleShopList.add(Shop(
+//        1,
+//        "Whoever Sports Card Shop",
+//        "1111 Street St",
+//        "Sports Cards",
+//        "This is a Sports Card shop",
+//        44.670036,
+//        -63.577577))
 
     location?.let {
         MapboxMap(
@@ -87,10 +92,10 @@ fun MapScreen(viewModel: MainViewModel) {
                 point = Point.fromLngLat(location.longitude, location.latitude)
             )
 
-            shops.forEach { shop -> //Kamali added this
+            shopList.forEach { shop -> //Kamali added this
                 Marker(
-                    point = Point.fromLngLat(shop.longitude, shop.latitude)
-            for (shop in sampleShopList){
+                    point = Point.fromLngLat(shop.longitude, shop.latitude))
+            for (shop in shopList){
                 if (shop.category == "TCG" && viewModel.showTcg
                     || shop.category == "Sports Cards" && viewModel.showSports
                 )
@@ -139,4 +144,5 @@ fun MapScreen(viewModel: MainViewModel) {
             }
         }
     }
+}
 }
