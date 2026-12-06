@@ -67,6 +67,7 @@ fun MapScreen(viewModel: MainViewModel) {
             Marker(
                 point = Point.fromLngLat(location.longitude, location.latitude)
             )
+            // to do: delete mockShops and replace with final shop list
             mockShops.forEach { shop ->
                 Marker(
                     point = Point.fromLngLat(shop.longitude, shop.latitude),
