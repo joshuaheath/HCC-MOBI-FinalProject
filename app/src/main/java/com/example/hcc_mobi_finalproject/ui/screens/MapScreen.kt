@@ -45,6 +45,7 @@ Add code to display a Mapbox map and center/zoom the map on the device's locatio
 fun MapScreen(viewModel: MainViewModel) {
     val location = viewModel.currentLocation
     val shops = viewModel.shops //kamali added this
+    var selectedShop by remember { mutableStateOf<Shop?>(null) }
 
     Log.d("MapScreen", "Rendering ${shops.size} shops")
     val darkMode = isSystemInDarkTheme()
