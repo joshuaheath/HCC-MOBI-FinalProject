@@ -6,6 +6,7 @@ package com.example.hcc_mobi_finalproject.componets
     mock data for now; will pull from database
 */
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
@@ -38,7 +40,12 @@ import androidx.compose.ui.text.font.FontWeight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ShopDetailsSheet(shop: Shop, onDismiss: () -> Unit) {
+fun ShopDetailsSheet(
+    // Local Properties to be used by the sheet
+    shop: Shop,
+    isFavourite: Boolean,
+    onToggleFavourite: () -> Unit,
+    onDismiss: () -> Unit) {
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -46,20 +53,42 @@ fun ShopDetailsSheet(shop: Shop, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         sheetState = sheetState
     ) {
-        ShopDetailsContent(shop = shop)
+        // Set current details to global details
+        ShopDetailsContent(
+            shop = shop,
+            isFavourite = isFavourite,
+            onToggleFavourite = onToggleFavourite
+        )
     }
 }
 
 // inside of sheet
 @Composable
-fun ShopDetailsContent(shop: Shop, modifier: Modifier = Modifier) {
+fun ShopDetailsContent(
+    shop: Shop,
+    isFavourite: Boolean,
+    onToggleFavourite: () -> Unit,
+    modifier: Modifier = Modifier,
+    ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
             .padding(bottom = 32.dp)
     ) {
-        ShopCategoryTag(category = shop.category)
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ){
+            ShopCategoryTag(category = shop.category);
+
+            //Calling FavoriteButton method to update on click and display depending on local property
+            FavouriteButton(
+                isFavourite = isFavourite,
+                onClick = onToggleFavourite
+            )
+        }
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -104,6 +133,22 @@ fun ShopDetailsContent(shop: Shop, modifier: Modifier = Modifier) {
     }
 }
 
+// heart button: filled when saved, outline when not
+@Composable
+private fun FavouriteButton(isFavourite: Boolean, onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(
+            painter = painterResource(
+                if (isFavourite) R.drawable.ic_heart_minus
+                else R.drawable.ic_heart_plus
+            ),
+            contentDescription = if (isFavourite) "Remove from favourites"
+            else "Add to favourites",
+            tint = if (isFavourite) MaterialTheme.colorScheme.error
+            else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
 // rounded TCG / SPORTS tag at top of sheet
 @Composable
 private fun ShopCategoryTag(category: String) {
@@ -123,6 +168,17 @@ private fun ShopCategoryTag(category: String) {
 @Composable
 fun ShopDetailsContentPreview() {
     HCCMOBIFinalProjectTheme {
-        ShopDetailsContent(shop = mockShops[0])
+        ShopDetailsContent(shop = mockShops[0], isFavourite = false, onToggleFavourite = {})
+    }
+}
+
+@Preview(showBackground = true, name = "Favourited")
+@Composable
+fun ShopDetailsContentFavouritedPreview() {
+    HCCMOBIFinalProjectTheme {
+        ShopDetailsContent(
+            shop = mockShops[0],
+            isFavourite = true,
+            onToggleFavourite = {})
     }
 }

@@ -47,7 +47,6 @@ import com.example.hcc_mobi_finalproject.R
 import com.example.hcc_mobi_finalproject.ui.screens.FavouriteStore
 import com.example.hcc_mobi_finalproject.ui.screens.FavouritesScreen
 import com.example.hcc_mobi_finalproject.ui.screens.MapScreen
-import com.example.hcc_mobi_finalproject.ui.screens.sampleFavourites
 import com.example.hcc_mobi_finalproject.ui.theme.HCCMOBIFinalProjectTheme
 import androidx.compose.runtime.LaunchedEffect
 
@@ -119,8 +118,9 @@ fun AppNavigation() {
                 FavouritesScreen(
                     favourites = favourites,
                     onDelete = { shop ->
-                        // TODO (5.2): delete this shop from db, then call
-                        // viewModel.refreshFavourites() so the list + empty state update
+                        viewModel.favouriteShops
+                            .find { it.id == shop.id }
+                            ?.let { viewModel.toggleFavourite(it) }
                     }
                 )
             }

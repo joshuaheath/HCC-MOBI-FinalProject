@@ -45,6 +45,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         loadShopLocations()
+        refreshFavourites() // Ensures the favorites state is correct from the start
     }
     // (jason) 5.3 re-reads the saved favourites from the database.
     // Call this after anything that changes the favourites table
@@ -59,6 +60,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
             // then loop up full shops for those ids
             favouriteShops = db.shopDao().loadAllByIds(favouriteIds)
+        }
+    }
+
+    // true if this shop is in the saved list
+    fun isFavourite(shopId: Int): Boolean {
+        return favouriteShops.any { it.id == shopId }
+    }
+
+    // saves the shop if it isn't saved, removes it if it is
+    fun toggleFavourite(shop: Shop) {
+        viewModelScope.launch {
+            val db = AppDatabase.getInstance(getApplication<Application>()).favoriteDao()
+
+            if (isFavourite(shop.id)) {
+                db.delete(Favorite(id = shop.id))
+            } else {
+                db.insertAll(Favorite(id = shop.id))
+            }
+
+            refreshFavourites() // reload the list so the heart redraws
         }
     }
 // Note: These would ideally instead be one mutableMap or some similar data structure for maintainability,

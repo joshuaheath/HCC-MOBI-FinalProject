@@ -4,10 +4,10 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-11-25T16:39:02.752075600Z">
+        <DropdownSelection timestamp="2026-12-09T03:47:40.905113300Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\Whack\.android\avd\Medium_Phone.avd" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\gamef\.android\avd\WeatherAppPhone.avd" />
             </handle>
           </Target>
         </DropdownSelection>

@@ -55,23 +55,6 @@ fun MapScreen(viewModel: MainViewModel) {
 
     //assigns the property from the view model
     val shopList = viewModel.shops // Ideal
-//    sampleShopList.add(Shop(
-//        1,
-//        "Whatever TCG Shop",
-//        "9999 Road Rd",
-//        "TCG",
-//        "This is a TCG shop",
-//        44.647401,
-//        -63.590651))
-//    sampleShopList.add(Shop(
-//        1,
-//        "Whoever Sports Card Shop",
-//        "1111 Street St",
-//        "Sports Cards",
-//        "This is a Sports Card shop",
-//        44.670036,
-//        -63.577577))
-
     location?.let {
         MapboxMap(
             Modifier.fillMaxSize(), mapViewportState = rememberMapViewportState {
@@ -154,15 +137,9 @@ fun MapScreen(viewModel: MainViewModel) {
     selectedShop?.let { shop ->
         ShopDetailsSheet(
             shop = shop,
+            isFavourite = viewModel.isFavourite(shop.id),
+            onToggleFavourite = { viewModel.toggleFavourite(shop)},
             onDismiss = { selectedShop = null }
         )
     }
-
-
-    /* TASK FOR KAMALI - Display a marker on the map for each point of interest (1.3)
-    - call the function to get the shops list from method you chose inside MainViewModel
-    - Inside the MapboxMap { } block, loop over the shop list (forEach).
-    - For each shop, add a Marker(point = ...).
-    - Use Point.fromLngLat(longitude, latitude). LONGITUDE COMES FIRST. Swapping them puts your markers in the ocean.
-     */
 }
