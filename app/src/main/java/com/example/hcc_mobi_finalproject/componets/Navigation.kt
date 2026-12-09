@@ -118,7 +118,10 @@ fun AppNavigation() {
             ) {
                 FavouritesScreen(
                     favourites = favourites,
-                    onDelete = { shop -> viewModel.removeFavourite(shop.id) }
+                    onDelete = { shop ->
+                        // TODO (5.2): delete this shop from db, then call
+                        // viewModel.refreshFavourites() so the list + empty state update
+                    }
                 )
             }
         }
