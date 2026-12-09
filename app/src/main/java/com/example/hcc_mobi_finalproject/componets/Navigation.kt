@@ -49,6 +49,7 @@ import com.example.hcc_mobi_finalproject.ui.screens.FavouritesScreen
 import com.example.hcc_mobi_finalproject.ui.screens.MapScreen
 import com.example.hcc_mobi_finalproject.ui.screens.sampleFavourites
 import com.example.hcc_mobi_finalproject.ui.theme.HCCMOBIFinalProjectTheme
+import androidx.compose.runtime.LaunchedEffect
 
 /*
 
@@ -74,10 +75,17 @@ fun AppNavigation() {
 
     val viewModel: MainViewModel = viewModel()
 
-    // saved shops, fake ones for now
-    // TODO: load these from the database once its set up
-    val favourites = remember {
-        mutableStateListOf<FavouriteStore>().apply { addAll(sampleFavourites) }
+    // (jason) saved shops from the database turn into card format from Favourites screen
+    val favourites = viewModel.favouriteShops.map { shop ->
+        FavouriteStore(shop.id, shop.name, shop.address, shop.category)
+    }
+
+    // 5.3 (jason) reload favourites every time the favourites tab is opened
+    // so shops saved from the map shop up
+    LaunchedEffect(currentScreen) {
+        if (currentScreen == Screen.Favourites) {
+            viewModel.refreshFavourites()
+        }
     }
 
     Scaffold(
@@ -110,7 +118,7 @@ fun AppNavigation() {
             ) {
                 FavouritesScreen(
                     favourites = favourites,
-                    onDelete = { shop -> favourites.remove(shop) }
+                    onDelete = { shop -> viewModel.removeFavourite(shop.id) }
                 )
             }
         }
