@@ -44,7 +44,7 @@ fun ShopDetailsSheet(
     // Local Properties to be used by the sheet
     shop: Shop,
     isFavourite: Boolean,
-    onToggleFavorite: () -> Unit,
+    onToggleFavourite: () -> Unit,
     onDismiss: () -> Unit) {
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -57,7 +57,8 @@ fun ShopDetailsSheet(
         ShopDetailsContent(
             shop = shop,
             isFavourite = isFavourite,
-            onToggleFavorite = onToggleFavorite)
+            onToggleFavourite = onToggleFavourite
+        )
     }
 }
 
@@ -66,7 +67,7 @@ fun ShopDetailsSheet(
 fun ShopDetailsContent(
     shop: Shop,
     isFavourite: Boolean,
-    onToggleFavorite: () -> Unit,
+    onToggleFavourite: () -> Unit,
     modifier: Modifier = Modifier,
     ) {
     Column(
@@ -84,8 +85,8 @@ fun ShopDetailsContent(
 
             //Calling FavoriteButton method to update on click and display depending on local property
             FavouriteButton(
-                isFavorite = isFavourite,
-                onClick = onToggleFavorite
+                isFavourite = isFavourite,
+                onClick = onToggleFavourite
             )
         }
 
@@ -138,8 +139,8 @@ private fun FavouriteButton(isFavourite: Boolean, onClick: () -> Unit) {
     IconButton(onClick = onClick) {
         Icon(
             painter = painterResource(
-                if (isFavourite) R.drawable.ic_favourite_filled
-                else R.drawable.ic_favourite_border
+                if (isFavourite) R.drawable.ic_heart_plus
+                else R.drawable.ic_heart_minus
             ),
             contentDescription = if (isFavourite) "Remove from favourites"
             else "Add to favourites",
@@ -168,7 +169,7 @@ private fun ShopCategoryTag(category: String) {
 @Composable
 fun ShopDetailsContentPreview() {
     HCCMOBIFinalProjectTheme {
-        ShopDetailsContent(shop = mockShops[0])
+        ShopDetailsContent(shop = mockShops[0], isFavourite = false, onToggleFavourite = {})
     }
 }
 

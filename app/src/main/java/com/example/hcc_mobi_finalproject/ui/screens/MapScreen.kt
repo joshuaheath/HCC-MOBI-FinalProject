@@ -154,6 +154,8 @@ fun MapScreen(viewModel: MainViewModel) {
     selectedShop?.let { shop ->
         ShopDetailsSheet(
             shop = shop,
+            isFavourite = viewModel.isFavourite(shop.id),
+            onToggleFavourite = { viewModel.toggleFavourite(shop)},
             onDismiss = { selectedShop = null }
         )
     }
