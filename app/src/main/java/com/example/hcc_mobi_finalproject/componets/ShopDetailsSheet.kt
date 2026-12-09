@@ -139,8 +139,8 @@ private fun FavouriteButton(isFavourite: Boolean, onClick: () -> Unit) {
     IconButton(onClick = onClick) {
         Icon(
             painter = painterResource(
-                if (isFavourite) R.drawable.ic_heart_plus
-                else R.drawable.ic_heart_minus
+                if (isFavourite) R.drawable.ic_heart_minus
+                else R.drawable.ic_heart_plus
             ),
             contentDescription = if (isFavourite) "Remove from favourites"
             else "Add to favourites",

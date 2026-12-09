@@ -55,23 +55,6 @@ fun MapScreen(viewModel: MainViewModel) {
 
     //assigns the property from the view model
     val shopList = viewModel.shops // Ideal
-//    sampleShopList.add(Shop(
-//        1,
-//        "Whatever TCG Shop",
-//        "9999 Road Rd",
-//        "TCG",
-//        "This is a TCG shop",
-//        44.647401,
-//        -63.590651))
-//    sampleShopList.add(Shop(
-//        1,
-//        "Whoever Sports Card Shop",
-//        "1111 Street St",
-//        "Sports Cards",
-//        "This is a Sports Card shop",
-//        44.670036,
-//        -63.577577))
-
     location?.let {
         MapboxMap(
             Modifier.fillMaxSize(), mapViewportState = rememberMapViewportState {

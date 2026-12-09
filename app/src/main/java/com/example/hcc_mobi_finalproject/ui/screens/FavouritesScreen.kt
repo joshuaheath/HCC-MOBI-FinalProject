@@ -55,32 +55,6 @@ data class FavouriteStore(
     val category: String
 )
 
-// real shops so theres something to look at, swap for the database later
-val sampleFavourites = listOf(
-    FavouriteStore(1, "EB Games", "Halifax Shopping Centre", "TCG"),
-    FavouriteStore(2, "WaveBreak Trading Cards & Collectibles", "5687 West St, Suite 280", "TCG"),
-    FavouriteStore(3, "The Deck Box", "1980 Brunswick St", "TCG"),
-    FavouriteStore(4, "Strictly Singles Sports Cards", "3200 Kempt Rd #104", "Sports cards"),
-    FavouriteStore(5, "HFX Games & Collectibles", "380 Pleasant St, Dartmouth", "TCG"),
-    FavouriteStore(6, "Brewed Battles", "2959 Oxford St", "TCG"),
-    FavouriteStore(7, "East Coast Trading Cards", "3476 Wolfe Crescent #3 (no storefront)", "Sports cards"),
-    FavouriteStore(8, "D&M Sportscards Ltd", "201 Chain Lake Dr", "Sports cards"),
-    FavouriteStore(9, "Fact Or Fiction Games", "163 Portland St, Dartmouth", "TCG"),
-    FavouriteStore(10, "Strange Adventures Comics & Curiosities", "5110 Prince St", "TCG"),
-    FavouriteStore(11, "782 Sports Cards", "169 Main St, Dartmouth", "Sports cards"),
-    FavouriteStore(12, "EB Games", "201 Chain Lake Dr", "TCG"),
-    FavouriteStore(13, "EB Games", "Mic Mac Mall, Dartmouth", "TCG"),
-    FavouriteStore(14, "Monster Comic Lounge", "2089 Gottingen St", "TCG"),
-    FavouriteStore(15, "Halifax Marriott Harbourfront Hotel", "1919 Upper Water St", "Event"),
-    FavouriteStore(16, "Nova Scotia HobbyCon", "The Annex, 7101 Chebucto Rd, Suite 2A", "Event"),
-    FavouriteStore(17, "Sport Card Expo", "Zatzman Sportsplex, 110 Wyse Rd, Dartmouth", "Event")
-)
-
-/*
-
-    The whole screen. Shows the list, or the empty message if theres nothing saved.
-
- */
 @Composable
 fun FavouritesScreen(
     favourites: List<FavouriteStore>,
@@ -156,6 +130,7 @@ fun FavouriteCard(
                     contentDescription = "Remove ${shop.name} from favourites",
                     tint = MaterialTheme.colorScheme.secondary
                 )
+
             }
         }
     }
@@ -217,18 +192,6 @@ private fun EmptyFavourites() {
     }
 }
 
-/*
-
-    Previews so you can see both versions without running the app.
-
- */
-@Preview(showBackground = true)
-@Composable
-fun FavouritesScreenPreview() {
-    HCCMOBIFinalProjectTheme {
-        FavouritesScreen(favourites = sampleFavourites, onDelete = {})
-    }
-}
 
 @Preview(showBackground = true)
 @Composable
