@@ -149,7 +149,6 @@ private fun FavouriteButton(isFavourite: Boolean, onClick: () -> Unit) {
         )
     }
 }
-
 // rounded TCG / SPORTS tag at top of sheet
 @Composable
 private fun ShopCategoryTag(category: String) {
