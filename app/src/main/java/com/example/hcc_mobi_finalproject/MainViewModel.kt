@@ -25,6 +25,7 @@ import com.example.hcc_mobi_finalproject.data.AppDatabase
 import com.example.hcc_mobi_finalproject.data.entity.Shop
 import com.example.hcc_mobi_finalproject.data.seedShops
 import android.util.Log
+import com.example.hcc_mobi_finalproject.data.entity.Favorite
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -38,8 +39,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var shops by mutableStateOf<List<Shop>>(emptyList())
         private set
 
+    // saved favourite shops for the favourites screen
+    var favouriteShops by mutableStateOf<List<Shop>>(emptyList())
+        private set
+
     init {
         loadShopLocations()
+    }
+    // (jason) 5.3 re-reads the saved favourites from the database.
+    // Call this after anything that changes the favourites table
+    // NOTE : we have inconsistently used American and British spellings of "favourite/favorite"
+    // while it's easy enough with AndroidStudio auto-corrections, we may consider uniformity later
+    fun refreshFavourites() {
+        viewModelScope.launch {
+            val db = AppDatabase.getInstance(getApplication<Application>())
+
+            // favorite rows only hold the shop's id, so get the ids first
+            val favouriteIds = db.favoriteDao().getAll().map { it.id }.toIntArray()
+
+            // then loop up full shops for those ids
+            favouriteShops = db.shopDao().loadAllByIds(favouriteIds)
+        }
     }
 // Note: These would ideally instead be one mutableMap or some similar data structure for maintainability,
 //       but working with those in Jetpack is confusing so we're using two bools for now
