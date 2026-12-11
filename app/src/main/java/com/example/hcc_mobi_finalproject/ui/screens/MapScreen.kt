@@ -34,6 +34,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.example.hcc_mobi_finalproject.componets.ShopDetailsSheet
+import com.example.hcc_mobi_finalproject.componets.FilterCheckbox
+import com.example.hcc_mobi_finalproject.R
 
 
 /*
@@ -109,27 +111,16 @@ fun MapScreen(viewModel: MainViewModel) {
                 .background(color = Color(0x80000000))
                 .padding(start = 15.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "Show TCG shops",
-                )
-                Checkbox(
+                FilterCheckbox(
                     checked = viewModel.showTcg,
-                    onCheckedChange = { viewModel.showTcg = it }
+                    onCheckedChange = { viewModel.showTcg = it },
+                    iconId = R.drawable.filter_tcg_icon
                 )
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.End,
-            ) {
-                Text(
-                    text = "Show Sports Card shops",
-                )
-                Checkbox(
+                FilterCheckbox(
                     checked = viewModel.showSports,
-                    onCheckedChange = { viewModel.showSports = it }
+                    onCheckedChange = { viewModel.showSports = it },
+                    iconId = R.drawable.filter_sports_icon
                 )
-            }
         }
     }
 
