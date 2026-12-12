@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
                     if (granted) {
                         viewModel.fetchLocation()
                         println("=========================== CURRENT LOCATION ===========================")
-                        println(viewModel.currentLocation) // TODO, This returns as null via the debug
+                        println(viewModel.currentLocation)
 
                     }
                 }
