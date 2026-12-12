@@ -104,24 +104,16 @@ fun MapScreen(viewModel: MainViewModel) {
         verticalArrangement = Arrangement.Bottom,
         modifier = Modifier.fillMaxSize()
     ){
-        Column(
-            horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.Bottom,
-            modifier = Modifier
-                .background(color = Color(0x80000000))
-                .padding(start = 15.dp)
-        ) {
-                FilterCheckbox(
-                    checked = viewModel.showTcg,
-                    onCheckedChange = { viewModel.showTcg = it },
-                    iconId = R.drawable.filter_tcg_icon
-                )
-                FilterCheckbox(
-                    checked = viewModel.showSports,
-                    onCheckedChange = { viewModel.showSports = it },
-                    iconId = R.drawable.filter_sports_icon
-                )
-        }
+        FilterCheckbox(
+            checked = viewModel.showTcg,
+            onCheckedChange = { viewModel.showTcg = it },
+            iconId = R.drawable.filter_tcg_icon,
+        )
+        FilterCheckbox(
+            checked = viewModel.showSports,
+            onCheckedChange = { viewModel.showSports = it },
+            iconId = R.drawable.filter_sports_icon
+        )
     }
 
     // (jason) bottom sheet
