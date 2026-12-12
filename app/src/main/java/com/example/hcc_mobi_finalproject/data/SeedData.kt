@@ -115,7 +115,7 @@ val seedShops = listOf(
     ),
     Shop(
         id = 13,
-        name = "EG Games",
+        name = "EB Games",
         address = "Mic Mac Mall, 21 Micmac Blvd, Dartmouth, NS",
         category = "TCG", // This is where its either TCG or Sports
         description = "Similar to EB Games in the shopping centre but with more focus on Pokemon cards.",
