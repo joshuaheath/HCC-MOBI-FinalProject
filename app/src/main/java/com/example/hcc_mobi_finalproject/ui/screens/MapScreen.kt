@@ -97,7 +97,7 @@ fun MapScreen(viewModel: MainViewModel) {
                 if (isVisible) { //kamali was here
                     val markerColor = when (shop.category) {
                         "TCG" -> Deep_Twilight
-                        "Sports" -> Burnt_Rose
+                        "Sports" -> Slate_Grey
                         else -> Slate_Grey
                     }
 
@@ -149,7 +149,7 @@ fun MapScreen(viewModel: MainViewModel) {
                 Box(
                     modifier = Modifier
                         .size(15.dp)
-                        .background(Burnt_Rose,  CircleShape)
+                        .background(Slate_Grey,  CircleShape)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
