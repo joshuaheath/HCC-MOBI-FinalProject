@@ -7,12 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import com.example.hcc_mobi_finalproject.componets.AppNavigation
 import com.example.hcc_mobi_finalproject.componets.RequestLocationPermission
 import androidx.activity.viewModels
-import androidx.lifecycle.lifecycleScope
-import androidx.room3.Room
-import com.example.hcc_mobi_finalproject.data.AppDatabase
 import com.example.hcc_mobi_finalproject.ui.theme.HCCMOBIFinalProjectTheme
 import com.mapbox.maps.MapboxExperimental
-import kotlinx.coroutines.launch
 
 @OptIn(MapboxExperimental::class)
 

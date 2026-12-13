@@ -1,10 +1,8 @@
 package com.example.hcc_mobi_finalproject.ui.screens
-import android.content.Context
+
 import android.util.Log
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.hcc_mobi_finalproject.MainViewModel
@@ -14,18 +12,7 @@ import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.annotation.Marker
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Checkbox
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
 import com.example.hcc_mobi_finalproject.data.entity.Shop
 import com.mapbox.maps.extension.compose.style.standard.LightPresetValue
 import com.mapbox.maps.extension.compose.style.standard.MapboxStandardStyle
@@ -35,13 +22,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.*
 import com.example.hcc_mobi_finalproject.componets.ShopDetailsSheet
 import com.example.hcc_mobi_finalproject.componets.FilterCheckbox
 import com.example.hcc_mobi_finalproject.R
 import com.example.hcc_mobi_finalproject.ui.theme.Burnt_Rose
 import com.example.hcc_mobi_finalproject.ui.theme.Deep_Twilight
-import com.example.hcc_mobi_finalproject.ui.theme.Midnight_Violet
 import com.example.hcc_mobi_finalproject.ui.theme.Mint_Cream
 import com.example.hcc_mobi_finalproject.ui.theme.Slate_Grey
 import com.example.hcc_mobi_finalproject.data.CATEGORY_SPORTS
