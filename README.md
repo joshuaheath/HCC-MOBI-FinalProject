@@ -32,8 +32,14 @@ Trading card game (TCG) players often struggle to find local shops that stock th
 <!-- Add a short paragraph on the problem this project solves and why it exists. -->
 
 ### Screenshots / Demo
-TODO
-<!-- Add screenshots, a GIF, or a link to a live demo. -->
+
+| Map | Shop details | Favourited |
+| --- | --- | --- |
+| ![Map](docs/images/map.png) | ![Shop details](docs/images/details.png) | ![Favourited](docs/images/favourited.png) |
+
+| Favourites | No favourites |
+| --- | --- |
+| ![Favourites](docs/images/favourites.png) | ![No favourites](docs/images/favourites-empty.png) |
 
 ### Built With
 
