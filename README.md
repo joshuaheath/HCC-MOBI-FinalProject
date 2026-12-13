@@ -33,13 +33,13 @@ Trading card game (TCG) players often struggle to find local shops that stock th
 
 ### Screenshots / Demo
 
-| Map | Shop details | Favourited |
-| --- | --- | --- |
-| ![Map](docs/images/map.png) | ![Shop details](docs/images/details.png) | ![Favourited](docs/images/favourited.png) |
+**Map, shop details and favourited**
 
-| Favourites | No favourites |
-| --- | --- |
-| ![Favourites](docs/images/favourites.png) | ![No favourites](docs/images/favourites-empty.png) |
+![Map](docs/images/map.png) ![Shop details](docs/images/details.png) ![Favourited](docs/images/favourited.png)
+
+**Favourites and no favourites**
+
+![Favourites](docs/images/favourites.png) ![No favourites](docs/images/favourites-empty.png)
 
 ### Built With
 
