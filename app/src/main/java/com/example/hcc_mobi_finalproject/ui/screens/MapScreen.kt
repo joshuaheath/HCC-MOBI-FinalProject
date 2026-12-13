@@ -44,7 +44,8 @@ import com.example.hcc_mobi_finalproject.ui.theme.Deep_Twilight
 import com.example.hcc_mobi_finalproject.ui.theme.Midnight_Violet
 import com.example.hcc_mobi_finalproject.ui.theme.Mint_Cream
 import com.example.hcc_mobi_finalproject.ui.theme.Slate_Grey
-
+import com.example.hcc_mobi_finalproject.data.CATEGORY_SPORTS
+import com.example.hcc_mobi_finalproject.data.CATEGORY_TCG
 
 /*
 GOAL:
@@ -93,13 +94,13 @@ fun MapScreen(viewModel: MainViewModel) {
             )
 
             shopList.forEach { shop ->
-                val isVisible = (shop.category == "TCG" && viewModel.showTcg) ||
-                        (shop.category == "Sports" && viewModel.showSports)
+                val isVisible = (shop.category == CATEGORY_TCG && viewModel.showTcg) ||
+                        (shop.category == CATEGORY_SPORTS && viewModel.showSports)
 
                 if (isVisible) { //kamali was here
                     val markerColor = when (shop.category) {
-                        "TCG" -> Deep_Twilight
-                        "Sports" -> Slate_Grey
+                        CATEGORY_TCG -> Deep_Twilight
+                        CATEGORY_SPORTS -> Slate_Grey
                         else -> Slate_Grey
                     }
 
