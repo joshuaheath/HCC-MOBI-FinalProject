@@ -17,7 +17,7 @@ val Deep_Twilight = Color(0xFF0F084B)
 
 val Slate_Grey = Color(0xFF6E8894)
 
-val Burnt_Rose = Color(0xFF8C2F39)
+val Burnt_Rose = Color(0xFFDE2C3F)
 
 val Mint_Cream = Color(0xFFF4FFFD)
 
