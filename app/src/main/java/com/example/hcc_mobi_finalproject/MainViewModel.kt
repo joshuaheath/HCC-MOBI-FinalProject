@@ -1,10 +1,6 @@
 /*
 MainViewModel.kt
 OWNER: Jason
-Add code to retrieve and store the device location.
-
-HINT: Check out either my repo in the discord in the 'resources' channel or your own Weather app, dont re-invent the wheel
-feel free to ask me questions if you get lost, you got this -Josh
 */
 package com.example.hcc_mobi_finalproject
 
@@ -128,26 +124,5 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-
-    /* TODO (Kamali): Load shops into the ViewModel
-
-    fun getShopLocations () {
-
-       1. Get the database: AppDatabase.getInstance(<context>).
-          MainViewModel has no context yet. Change it to AndroidViewModel(application)
-          and update where it's created (probably MainActivity) so the app still compiles.
-
-       2. Add a state list of shops (same style as currentLocation).
-
-       3. Add a function that loads them: call shopDao().getAll() inside
-          viewModelScope.launch (it's a suspend function).
-          If seeding is set up, seed first and then load, in the same coroutine,
-          or you may read an empty table.
-
-       4. Call that function when the ViewModel starts (init block).
-
-       Done when: the shop list in the ViewModel has data when the app runs.
-       Don't edit AppDatabase, the DAOs, or the entities. Ask Joshua if something looks wrong there.
-    */
 
 }

@@ -37,7 +37,7 @@ abstract class AppDatabase : RoomDatabase() {
                 // check again inside lock in case another thread tried creating an db instance
                 val existingDbInsideLock = INSTANCE
 
-                // if its not null return it
+                // if it's not null, return it
                 if (existingDbInsideLock != null) {
                     existingDbInsideLock
                 } else {
