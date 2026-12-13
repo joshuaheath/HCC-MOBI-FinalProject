@@ -3,7 +3,8 @@ package com.example.hcc_mobi_finalproject.componets
 /*
     section 2. marker info (jason)
     bottom sheet pops up when a shop is tapped.
-    mock data for now; will pull from database
+
+    (jason again) no more mock data except preview - shop details come from database
 */
 
 import androidx.compose.foundation.layout.Arrangement
@@ -34,9 +35,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.hcc_mobi_finalproject.R
-import com.example.hcc_mobi_finalproject.data.mockShops
 import com.example.hcc_mobi_finalproject.ui.theme.HCCMOBIFinalProjectTheme
 import androidx.compose.ui.text.font.FontWeight
+import com.example.hcc_mobi_finalproject.data.CATEGORY_TCG
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -164,11 +165,22 @@ private fun ShopCategoryTag(category: String) {
     }
 }
 
+// (jason) sample shop for previews below - not real data
+private val previewShop = Shop(
+    id = 0,
+    name = "Preview Card Shop",
+    address = "123 Example St, Halifax, NS",
+    category = CATEGORY_TCG,
+    description = "A fake card shop that doesn't exist.",
+    latitude = 44.6488,
+    longitude = -63.5752,
+)
+
 @Preview(showBackground = true)
 @Composable
 fun ShopDetailsContentPreview() {
     HCCMOBIFinalProjectTheme {
-        ShopDetailsContent(shop = mockShops[0], isFavourite = false, onToggleFavourite = {})
+        ShopDetailsContent(shop = previewShop, isFavourite = false, onToggleFavourite = {})
     }
 }
 
@@ -177,7 +189,7 @@ fun ShopDetailsContentPreview() {
 fun ShopDetailsContentFavouritedPreview() {
     HCCMOBIFinalProjectTheme {
         ShopDetailsContent(
-            shop = mockShops[0],
+            shop = previewShop,
             isFavourite = true,
             onToggleFavourite = {})
     }
