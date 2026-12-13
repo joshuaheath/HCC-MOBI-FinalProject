@@ -10,7 +10,7 @@ import com.example.hcc_mobi_finalproject.data.entity.Favorite
 interface FavoriteDao {
     @Query("SELECT * FROM favorite")
 
-    //Endpoint/function to get all shops ids that a favorited
+    //Endpoint/function to get all shops ids that are favorited
     suspend fun getAll(): List<Favorite>
 
     @Query("SELECT * FROM favorite WHERE id IN (:favoriteShopIds)")

@@ -15,7 +15,7 @@ interface ShopDao {
     @Query("SELECT * FROM shop WHERE id IN (:shopIds)")
     suspend fun loadAllByIds(shopIds: IntArray): List<Shop>
 
-    // Query for the find by name
+    // Query for findByName
     @Query(
         """
         SELECT * FROM shop

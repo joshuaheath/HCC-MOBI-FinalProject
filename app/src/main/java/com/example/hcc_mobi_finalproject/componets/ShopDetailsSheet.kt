@@ -3,8 +3,6 @@ package com.example.hcc_mobi_finalproject.componets
 /*
     section 2. marker info (jason)
     bottom sheet pops up when a shop is tapped.
-
-    (jason again) no more mock data except preview - shop details come from database
 */
 
 import androidx.compose.foundation.layout.Arrangement
@@ -82,7 +80,7 @@ fun ShopDetailsContent(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ){
-            ShopCategoryTag(category = shop.category);
+            ShopCategoryTag(category = shop.category)
 
             //Calling FavoriteButton method to update on click and display depending on local property
             FavouriteButton(
