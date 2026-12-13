@@ -90,7 +90,10 @@ fun MapScreen(viewModel: MainViewModel) {
             }
         ) {
             Marker(
-                point = Point.fromLngLat(location.longitude, location.latitude)
+                point = Point.fromLngLat(location.longitude, location.latitude),
+                color = Burnt_Rose,
+                innerColor = Mint_Cream,
+                text = "You"
             )
 
             shopList.forEach { shop ->
@@ -133,47 +136,6 @@ fun MapScreen(viewModel: MainViewModel) {
             onCheckedChange = { viewModel.showSports = it },
             iconId = R.drawable.filter_sports_icon
         )
-        Column(
-            horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.Bottom,
-            modifier = Modifier
-                .background(color = Color(0x80000000))
-                .padding(start = 15.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(15.dp)
-                        .background(Deep_Twilight,  CircleShape)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "Show TCG shops",
-                )
-                Checkbox(
-                    checked = viewModel.showTcg,
-                    onCheckedChange = { viewModel.showTcg = it }
-                )
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.End,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(15.dp)
-                        .background(Slate_Grey,  CircleShape)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "Show Sports Card shops",
-                )
-                Checkbox(
-                    checked = viewModel.showSports,
-                    onCheckedChange = { viewModel.showSports = it }
-                )
-            }
-        }
     }
 
     // (jason) bottom sheet
