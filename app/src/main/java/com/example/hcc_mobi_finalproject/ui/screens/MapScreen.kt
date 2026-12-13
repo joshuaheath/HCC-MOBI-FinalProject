@@ -1,6 +1,20 @@
 package com.example.hcc_mobi_finalproject.ui.screens
 
 import android.util.Log
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import com.mapbox.maps.ViewAnnotationAnchor
+import com.mapbox.maps.extension.compose.annotation.ViewAnnotation
+import com.mapbox.maps.viewannotation.annotationAnchor
+import com.mapbox.maps.viewannotation.geometry
+import com.mapbox.maps.viewannotation.viewAnnotationOptions
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -26,9 +40,7 @@ import com.example.hcc_mobi_finalproject.componets.ShopDetailsSheet
 import com.example.hcc_mobi_finalproject.componets.FilterCheckbox
 import com.example.hcc_mobi_finalproject.R
 import com.example.hcc_mobi_finalproject.ui.theme.Burnt_Rose
-import com.example.hcc_mobi_finalproject.ui.theme.Deep_Twilight
 import com.example.hcc_mobi_finalproject.ui.theme.Mint_Cream
-import com.example.hcc_mobi_finalproject.ui.theme.Slate_Grey
 import com.example.hcc_mobi_finalproject.data.CATEGORY_SPORTS
 import com.example.hcc_mobi_finalproject.data.CATEGORY_TCG
 
@@ -86,20 +98,35 @@ fun MapScreen(viewModel: MainViewModel) {
                         (shop.category == CATEGORY_SPORTS && viewModel.showSports)
 
                 if (isVisible) { //kamali was here
-                    val markerColor = when (shop.category) {
-                        CATEGORY_TCG -> Deep_Twilight
-                        CATEGORY_SPORTS -> Slate_Grey
-                        else -> Slate_Grey
-                    }
+                    val pin = if (shop.category == CATEGORY_TCG) R.drawable.marker_tcg
+                    else R.drawable.marker_sports
 
-                    Marker(
-                        point = Point.fromLngLat(shop.longitude, shop.latitude),
-                        innerColor = Mint_Cream,
-                        color = markerColor,
-                        text = shop.name,
+                    ViewAnnotation(
+                        options = viewAnnotationOptions {
+                            geometry(Point.fromLngLat(shop.longitude, shop.latitude))
+                            annotationAnchor { anchor(ViewAnnotationAnchor.BOTTOM) }
+                            allowOverlap(true)
+                        }
+                    ) {
                         // (jason) tapping shop marker opens details
-                        onClick = { selectedShop = shop }
-                    )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.clickable { selectedShop = shop }
+                        ) {
+                            Text(
+                                text = shop.name,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier
+                                    .background(MaterialTheme.colorScheme.background, RoundedCornerShape(8.dp))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                            Image(
+                                painter = painterResource(pin),
+                                contentDescription = shop.category
+                            )
+                        }
+                    }
                 }
             }
         }
