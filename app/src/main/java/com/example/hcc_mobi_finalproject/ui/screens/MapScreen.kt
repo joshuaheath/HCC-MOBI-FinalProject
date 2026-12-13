@@ -37,6 +37,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.*
 import com.example.hcc_mobi_finalproject.componets.ShopDetailsSheet
+import com.example.hcc_mobi_finalproject.componets.FilterCheckbox
+import com.example.hcc_mobi_finalproject.R
 import com.example.hcc_mobi_finalproject.ui.theme.Burnt_Rose
 import com.example.hcc_mobi_finalproject.ui.theme.Deep_Twilight
 import com.example.hcc_mobi_finalproject.ui.theme.Midnight_Violet
@@ -120,6 +122,16 @@ fun MapScreen(viewModel: MainViewModel) {
         verticalArrangement = Arrangement.Bottom,
         modifier = Modifier.fillMaxSize()
     ){
+        FilterCheckbox(
+            checked = viewModel.showTcg,
+            onCheckedChange = { viewModel.showTcg = it },
+            iconId = R.drawable.filter_tcg_icon,
+        )
+        FilterCheckbox(
+            checked = viewModel.showSports,
+            onCheckedChange = { viewModel.showSports = it },
+            iconId = R.drawable.filter_sports_icon
+        )
         Column(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.Bottom,
