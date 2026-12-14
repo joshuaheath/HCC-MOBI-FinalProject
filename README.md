@@ -16,10 +16,8 @@
 - [Features](#features)
 - [Who Is This For?](#who-is-this-for)
 - [Getting Started](#getting-started)
-- [Usage](#usage)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
-- [License](#license)
 - [Contact](#contact)
 - [Acknowledgments](#acknowledgments)
 
@@ -47,7 +45,7 @@ Trading card game (TCG) players often struggle to find local shops that stock th
 
 - Kotlin (Language)
 - Mapbox (Location)
-- Docker Desktop (Database)
+- Android Room (Database)
 
 ---
 
@@ -57,7 +55,7 @@ Trading card game (TCG) players often struggle to find local shops that stock th
 
 - Locate Card Shops in the HFX area
 - View In-depth details of each shop (Open/Close Time, Products, Rating)
-- Post Location of Card shops with approval from dev team
+- Favourite and view shops of users choice 
 
 ---
 
@@ -72,16 +70,36 @@ This project is for anyone with an interest in card games, at any level:
 ---
 
 ## Getting Started
-TODO
 <!-- Explain how someone can set the project up locally. -->
 
-### Prerequisites - TODO
+### Prerequisites
 
-<!-- List software or accounts needed before installing. -->
+- [Android Studio](https://developer.android.com/studio) (latest stable version)
+- An Android emulator or a physical Android device with location turned on
+- A free [Mapbox account](https://account.mapbox.com/auth/signup/) (needed for the map)
 
-```
-example-prerequisite
-```
+### Configuration
+
+The map uses Mapbox, which needs an access token. The token isn't included in this repository, so you'll need your own.
+
+1. Sign in to your [Mapbox account](https://account.mapbox.com/) and open the **Tokens** page.
+2. Copy your **Default public token** (it starts with `pk.`).
+3. In Android Studio, create this file:
+
+   `app/src/main/res/values/mapbox_access_token.xml`
+
+4. Paste in the following, replacing `YOUR_TOKEN_HERE` with your token:
+
+   ```xml
+   <?xml version="1.0" encoding="utf-8"?>
+   <resources xmlns:tools="http://schemas.android.com/tools">
+       <string name="mapbox_access_token" translatable="false" tools:ignore="UnusedResources">YOUR_TOKEN_HERE</string>
+   </resources>
+   ```
+
+5. Sync Gradle and run the app.
+
+> **Note:** This file is listed in `.gitignore`, so your token won't be committed. Please keep it that way and never push your token to GitHub.
 
 ### Installation
 
@@ -93,43 +111,15 @@ example-prerequisite
    ```sh
    cd HCC-MOBI-FinalProject
    ```
-3. Install dependencies - TODO
-   ```sh
-   # add install command here
-   ```
-
-### Configuration
-
-<!-- Describe environment variables, config files, or API keys if any. -->
-
 ---
-
-## Usage
-
-<!-- Show examples of how to use the project. Code snippets and screenshots help. -->
-
-### Finding a Shop
-
-<!-- Describe how users search or browse for shops. -->
-
-### Searching for Products
-
-<!-- Describe how users look for specific cards, bundles, or packs. -->
-
-### Submitting a Shop or Reseller
-
-<!-- Describe how new shops get added to the directory. -->
-
----
-
 ## Roadmap
 
 <!-- Track planned features and progress. -->
 
 - [x] Initial idea and planning
-- [ ] Locate Card Shops in the HFX area
-- [ ] In-depth details of each shop
-- [ ] Post Card shops locations
+- [x] Locate Card Shops in the HFX area
+- [x] In-depth details of each shop
+- [x] Favorite Shop locations
 
 <!-- See the [open issues](../../issues) for a full list of proposed features and known issues. -->
 ---
@@ -144,17 +134,10 @@ Contributions are welcome and appreciated. <!-- Adjust this section to match how
 4. Push to the branch (`git push origin feature/YourFeature`)
 5. Open a Pull Request
 
-### Adding or Correcting a Shop Listing - TODO
-
-<!-- Explain what info is needed (name, address, products carried, website, etc.). -->
-
----
-
-## License
-TODO
-<!-- Choose a license and link to it. -->
-
-Distributed under the XXX License. See [`LICENSE`](LICENSE) for more information.
+### Adding or Correcting a Shop Listing
+1. Navigate to the seed file at 'app/src/main/java/com/example/hcc_mobi_finalproject/data/SeedData.kt'
+2. Locate the shop you want to correct, or if adding a new one scroll to the bottom
+3. Add/Change the the shop objects properties ensuring it follows the others
 
 ---
 
@@ -170,7 +153,7 @@ Developer Name: **Kamali Thomas** (Graphic Designer)
 - Email: W0524166@campus.nscc.ca
 - Github: [T-T-Thomas-Profile](https://github.com/T-T-Thomas)
 
-Developer Name: **Jason McKenna** (TBD)
+Developer Name: **Jason McKenna** (Developer)
 - Email: W0496122@campus.nscc.ca
 - Github: [JasonM-Profile](https://github.com/XCdAVtA)
 
@@ -178,14 +161,12 @@ Developer Name: **Zachary** (UI & Color Designer)
 - Email: W0293731@nscc.ca
 - Github: [Zachary-Profile](https://github.com/Squigglesmighty)
 
-Developer Name: **Kiera** (TBD)
+Developer Name: **Kiera** (Developer)
 - Email: k.junefiander@gmail.com
 - Github: [Kiera-J-Profile](https://github.com/Kiera-J)
 
 ---
 
 ## Acknowledgments
-TODO
-<!-- Credit people, resources, or tools that helped. -->
-
 - [Mapbox (Location Service)](https://www.mapbox.com/)
+- [Android Room (Database Service)](https://developer.android.com/training/data-storage/room)
